@@ -8,6 +8,7 @@
 $library_path = '/Users/donatj/Pictures/Photo Booth Library/';
 
 $photos = scandir($library_path . 'Pictures');
+// Timezone makes zero difference in comparison - just need to set it to prevent PHP from barking.
 date_default_timezone_set('America/Chicago');
 
 define('REG_A','/(Photo|Movie) (?P<index>[0-9]+)\.(jpg|mov)/');
