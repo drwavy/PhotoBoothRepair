@@ -9,7 +9,7 @@
 $library_path = getenv('HOME') . '/Pictures/Photo Booth Library/';
 
 if( !is_dir($library_path) ) {
-	echo 'Failed to locate ' . $library_path;
+	fwrite(STDERR, 'Failed to locate ' . $library_path );
 	die(1);
 }
 
@@ -71,3 +71,5 @@ if(file_exists( $library_path . 'Recents.plist' )) {
 }
 
 file_put_contents( $library_path . 'Recents.plist', $xml );
+
+fwrite(STDERR, "\033[0;32mFinished Successfully!\033[0m" . PHP_EOL );
