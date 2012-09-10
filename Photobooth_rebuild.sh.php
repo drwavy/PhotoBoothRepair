@@ -22,8 +22,11 @@ define('REG_A','/(Photo|Movie) (?P<index>[0-9]+)\.(jpg|mov)/');
 define('REG_B','/(Photo|Movie) on (?P<date>[0-9]+-[0-9]+-[0-9]+) at (?P<time>[0-9]+\.[0-9]+)( #)*(?P<index>[0-9]+)*\.(jpg|mov)/');
 define('REG_C','/(Photo|Movie) on (?P<date>[0-9]+-[0-9]+-[0-9]+) at (?P<time>[0-9]+\.[0-9]+ (AM|PM))( #)*(?P<index>[0-9]+)*\.(jpg|mov)/');
 
+$photos = array_filter($photos, function($file){ 
+	return $file[0] != '.'; 
+});
+
 usort($photos, function( $a, $b ){
-	
 	preg_match(REG_A, $a, $a_match) || 
 		preg_match(REG_B, $a, $a_match) || 
 		preg_match(REG_C, $a, $a_match);
