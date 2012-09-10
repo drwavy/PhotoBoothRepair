@@ -5,9 +5,16 @@
 * @author Jesse G. Donat <donatj@gmail.com> http://donatstudios.com
 */
 # Update this path with your username
-$library_path = '/Users/donatj/Pictures/Photo Booth Library/';
+
+$library_path = getenv('HOME') . '/Pictures/Photo Booth Library/';
+
+if( !is_dir($library_path) ) {
+	echo 'Failed to locate ' . $library_path;
+	die(1);
+}
 
 $photos = scandir($library_path . 'Pictures');
+
 // Timezone makes zero difference in comparison - just need to set it to prevent PHP from barking.
 date_default_timezone_set('America/Chicago');
 
