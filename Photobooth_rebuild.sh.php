@@ -72,4 +72,4 @@ if(file_exists( $library_path . 'Recents.plist' )) {
 
 file_put_contents( $library_path . 'Recents.plist', $xml );
 
-echo "\033[0;32mFinished Successfully!\033[0m" . PHP_EOL;
+echo PHP_EOL . "\033[0;32mFinished Successfully!\033[0m" . PHP_EOL . PHP_EOL;
