@@ -1,8 +1,9 @@
-#!/usr/bin/php -q
+#!/usr/bin/env php -q
 <?php
 /**
-* Lion Photo Booth Plist Rebuilder / Repair
+* Photo Booth Plist Rebuilder / Repair
 * @author Jesse G. Donat <donatj@gmail.com> http://donatstudios.com
+* @license http://opensource.org/licenses/mit-license.php
 */
 # Update this path with your username
 
@@ -18,12 +19,12 @@ $photos = scandir($library_path . 'Pictures');
 // Timezone makes zero difference in comparison - just need to set it to prevent PHP from barking.
 date_default_timezone_set('America/Chicago');
 
-define('REG_A','/(Photo|Movie) (?P<index>[0-9]+)\.(jpg|mov)/');
-define('REG_B','/(Photo|Movie) on (?P<date>[0-9]+-[0-9]+-[0-9]+) at (?P<time>[0-9]+\.[0-9]+)( #)*(?P<index>[0-9]+)*\.(jpg|mov)/');
-define('REG_C','/(Photo|Movie) on (?P<date>[0-9]+-[0-9]+-[0-9]+) at (?P<time>[0-9]+\.[0-9]+ (AM|PM))( #)*(?P<index>[0-9]+)*\.(jpg|mov)/');
+const REG_A = '/(Photo|Movie) (?P<index>[0-9]+)\.(jpg|mov)/';
+const REG_B = '/(Photo|Movie) on (?P<date>[0-9]+-[0-9]+-[0-9]+) at (?P<time>[0-9]+\.[0-9]+)( #)*(?P<index>[0-9]+)*\.(jpg|mov)/';
+const REG_C = '/(Photo|Movie) on (?P<date>[0-9]+-[0-9]+-[0-9]+) at (?P<time>[0-9]+\.[0-9]+ (AM|PM))( #)*(?P<index>[0-9]+)*\.(jpg|mov)/';
 
 $photos = array_filter($photos, function($file){ 
-	return $file[0] != '.'; 
+	return $file[0] !== '.';
 });
 
 usort($photos, function( $a, $b ){
@@ -34,20 +35,27 @@ usort($photos, function( $a, $b ){
 	preg_match(REG_A, $b, $b_match) || 
 		preg_match(REG_B, $b, $b_match) || 
 		preg_match(REG_C, $b, $b_match);
-		
+
 	if( !isset($a_match['date']) && !isset($b_match['date']) ) {
 		return $a_match['index'] < $b_match['index'] ? -1 : 1;
-	}elseif(!isset($a_match['date'])){
-		return -1;
-	}elseif(!isset($b_match['date'])){
-		return 1;
-	}else{
-		$a_match['date'] = str_replace('-','/',$a_match['date']); $a_match['time'] = str_replace('.',':',$a_match['time']);
-		$b_match['date'] = str_replace('-','/',$b_match['date']); $b_match['time'] = str_replace('.',':',$b_match['time']);
-		$a_time = strtotime($a_match['date'] . ' ' . $a_match['time']); $b_time = strtotime($b_match['date'] . ' ' . $b_match['time']);
-		return $a_time == $b_time ? ( $a_match['index'] < $b_match['index'] ? -1 : 1 ) : ( $a_time < $b_time  ? -1 : 1 );
 	}
 
+	if( !isset($a_match['date']) ) {
+		return -1;
+	}
+
+	if( !isset($b_match['date']) ) {
+		return 1;
+	}
+
+	$a_match['date'] = str_replace('-','/',$a_match['date']);
+	$a_match['time'] = str_replace('.',':',$a_match['time']);
+	$b_match['date'] = str_replace('-','/',$b_match['date']);
+	$b_match['time'] = str_replace('.',':',$b_match['time']);
+	$a_time          = strtotime($a_match['date'] . ' ' . $a_match['time']);
+	$b_time          = strtotime($b_match['date'] . ' ' . $b_match['time']);
+
+	return $a_time == $b_time ? ( $a_match['index'] < $b_match['index'] ? -1 : 1 ) : ( $a_time < $b_time  ? -1 : 1 );
 });
 
 $xml = 
@@ -58,7 +66,7 @@ $xml =
 ';
 
 foreach( $photos as $filename ) {
-	if( $filename[0] != '.' && is_file($library_path . 'Pictures/' . $filename ) ) {
+	if( $filename[0] !== '.' && is_file($library_path . 'Pictures/' . $filename ) ) {
 		$xml .= "\t<string>".htmlentities($filename)."</string>" . PHP_EOL;
 	}
 }
