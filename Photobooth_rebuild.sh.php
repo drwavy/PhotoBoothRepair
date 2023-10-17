@@ -7,14 +7,14 @@
 */
 # Update this path with your username
 
-$library_path = getenv('HOME') . '/Pictures/Photo Booth Library/';
+$libraryPath = getenv('HOME') . '/Pictures/Photo Booth Library/';
 
-if( !is_dir($library_path) ) {
-	echo 'Failed to locate ' . $library_path;
+if( !is_dir($libraryPath) ) {
+	echo 'Failed to locate ' . $libraryPath;
 	die(1);
 }
 
-$photos = scandir($library_path . 'Pictures');
+$photos = scandir($libraryPath . 'Pictures');
 
 // Timezone makes zero difference in comparison - just need to set it to prevent PHP from barking.
 date_default_timezone_set('America/Chicago');
@@ -66,7 +66,7 @@ $xml =
 ';
 
 foreach( $photos as $filename ) {
-	if( $filename[0] !== '.' && is_file($library_path . 'Pictures/' . $filename ) ) {
+	if( $filename[0] !== '.' && is_file($libraryPath . 'Pictures/' . $filename ) ) {
 		$xml .= "\t<string>".htmlentities($filename)."</string>" . PHP_EOL;
 	}
 }
@@ -74,10 +74,10 @@ foreach( $photos as $filename ) {
 $xml .= '</array>
 </plist>';
 
-if(file_exists( $library_path . 'Recents.plist' )) {
-	rename( $library_path . 'Recents.plist', $library_path . 'Recents.plist.bk.' . time() );
+if(file_exists( $libraryPath . 'Recents.plist' )) {
+	rename( $libraryPath . 'Recents.plist', $libraryPath . 'Recents.plist.bk.' . time() );
 }
 
-file_put_contents( $library_path . 'Recents.plist', $xml );
+file_put_contents( $libraryPath . 'Recents.plist', $xml );
 
-echo PHP_EOL . "\033[0;32mFinished Successfully!\033[0m" . PHP_EOL . PHP_EOL;
+echo "\033[0;32mFinished Successfully!\033[0m" . PHP_EOL . PHP_EOL;
