@@ -4,6 +4,7 @@
 * Photo Booth Plist Rebuilder / Repair
 * @author Jesse G. Donat <donatj@gmail.com> http://donatstudios.com
 * @license http://opensource.org/licenses/mit-license.php
+* EDITED BY OMAIR KHATTAK
 */
 # Update this path with your username
 
@@ -36,8 +37,11 @@ usort($photos, function( $a, $b ){
 		preg_match(REG_B, $b, $b_match) || 
 		preg_match(REG_C, $b, $b_match);
 
+	$a_index = $a_match['index'] ?? 0;
+	$b_index = $b_match['index'] ?? 0;
+
 	if( !isset($a_match['date']) && !isset($b_match['date']) ) {
-		return $a_match['index'] < $b_match['index'] ? -1 : 1;
+		return $a_index < $b_index ? -1 : 1;
 	}
 
 	if( !isset($a_match['date']) ) {
@@ -55,7 +59,7 @@ usort($photos, function( $a, $b ){
 	$a_time          = strtotime($a_match['date'] . ' ' . $a_match['time']);
 	$b_time          = strtotime($b_match['date'] . ' ' . $b_match['time']);
 
-	return $a_time == $b_time ? ( $a_match['index'] < $b_match['index'] ? -1 : 1 ) : ( $a_time < $b_time  ? -1 : 1 );
+	return $a_time == $b_time ? ( $a_index < $b_index ? -1 : 1 ) : ( $a_time < $b_time  ? -1 : 1 );
 });
 
 $xml = 
